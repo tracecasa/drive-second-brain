@@ -51,7 +51,7 @@ See [docs/install.md](docs/install.md).
 
 ## Tested on
 
-Claude Code, Google Antigravity, Gemini desktop and the Claude apps (web and phone). Steps for Gemini on the web and ChatGPT come from the vendors' docs, and the author has not tested them, or Codex, yet. See [docs/install.md](docs/install.md).
+Claude Code, Google Antigravity, Gemini desktop, the Claude apps (web and phone) and ChatGPT on the web (Plus plan; the Free plan has no Drive connector). It should work on any AI platform that takes a custom skill and has a Google Drive connector with read and write access. Gemini on the web and Codex are not yet tested. See [docs/install.md](docs/install.md).
 
 ## License
 
