@@ -7,7 +7,7 @@ You need two things on each AI platform you want to use:
 
 The vault itself is created once, in your Google Drive, by the assistant on first run. Every other platform finds the same vault.
 
-The author has tested this flow on Claude Code, Google Antigravity, Gemini desktop and the Claude apps only. Every other step below comes from the vendor's own documentation, linked under each platform, and is marked where the docs do not confirm it.
+The author has tested this flow on Claude Code, Google Antigravity, Gemini desktop, the Claude apps and ChatGPT on the web (Plus plan). Every other step below comes from the vendor's own documentation, linked under each platform, and is marked where the docs do not confirm it.
 
 ## The flow
 
@@ -17,14 +17,23 @@ The author has tested this flow on Claude Code, Google Antigravity, Gemini deskt
 4. **First platform only:** the assistant creates the `Second Brain` folder tree and core files in your Drive, asks you three short questions for `Core.md`, and writes `VAULT-MAP.md` so later sessions skip the search.
 5. **Every other platform:** repeat steps 1 to 3. The assistant finds the existing vault and loads it. No second vault is created.
 
-At the end of a piece of work, say "write the handoff". The next session, on any platform, starts from that card.
+## Daily use
+
+1. Open a new chat after setup, once the skill is installed.
+2. Call the skill with any message, even "hi" (for example **@** plus the skill's name on ChatGPT, or **/** on Gemini).
+3. The assistant reads the skill, opens your vault in Drive, follows the core files and starts by telling you where you left off.
+4. At the end of a piece of work, say "write the handoff". The next session, on any platform, starts from that card.
+
+## Which platforms work
+
+It should work on any AI platform that lets you upload a custom skill and has a Google Drive connector that can read and write files. The platforms marked "tested by author" below are the only ones the author has run it on.
 
 ## Getting the files for an upload
 
-Chat apps need you to upload the skill yourself. On this repo's GitHub page, choose **Code**, then **Download ZIP**, and unzip it. Then:
+Chat apps need you to upload the skill yourself. Do not upload GitHub's "Download ZIP" of the whole repo; the app expects the skill alone.
 
-- **For Claude:** make a ZIP of the `skills/second-brain` folder only, so the ZIP holds a folder named `second-brain` with `SKILL.md` inside.
-- **For Gemini:** upload `skills/second-brain/SKILL.md` on its own.
+- **Single file (Gemini, ChatGPT):** open `skills/second-brain/SKILL.md` on GitHub and use the download button to save just that file.
+- **Folder ZIP (Claude):** make a ZIP of the `skills/second-brain` folder only, so the ZIP holds a folder named `second-brain` with `SKILL.md` inside.
 
 ## Platforms
 
@@ -61,11 +70,13 @@ Status labels:
 - Gems: Google says Gems leave personal accounts in November 2026 and move to skills, so use a skill, not a Gem, as the fallback.
 - Docs: https://support.google.com/gemini/answer/17094296, https://support.google.com/gemini/answer/18977944, https://support.google.com/gemini/answer/13695044 and https://support.google.com/gemini/answer/15146780
 
-### ChatGPT (not yet tested)
-- Skill: OpenAI documents skills as part of plugins. A workspace admin can upload a plugin ZIP in the admin console under **Plugins > Add > Upload plugin**. You can also ask ChatGPT to build a skill in a chat and then install it. Personal skills are listed for Business, Enterprise, Healthcare and Edu plans. Skill upload on Free, Plus and Pro is unconfirmed.
+### ChatGPT on the web (tested by author on Plus)
+- Plan: tested on Plus. The Free plan has no Google Drive connector, so the flow does not work there. Pro, Business and other plans are not yet tested.
+- Skill: upload it on ChatGPT's skill screen. In the author's test it accepted a single `SKILL.md`, a `.zip` or a `.skill` file and installed the skill for the whole account. A workspace admin can also upload a plugin ZIP in the admin console under **Plugins > Add > Upload plugin**.
+- Call it with **@** and the skill's name.
 - Fallback: paste the text of `SKILL.md` into a ChatGPT project's instructions. The exact screen is unconfirmed, because the help page could not be checked.
 - Custom GPTs: OpenAI is retiring them in favor of plugins, so a custom GPT is not a good long-term home for this skill.
-- Drive: ChatGPT has a Google Drive app. Per OpenAI's help page, creating and updating files needs the matching Google permissions, must be available in your workspace, and ChatGPT may ask you to confirm each change.
+- Drive: connect the Google Drive app. In the author's test ChatGPT read the vault and wrote to it. Per OpenAI's help page, writing needs the matching Google permissions, must be available in your workspace, and ChatGPT may ask you to confirm each change.
 - Docs: https://help.openai.com/en/articles/20001256-plugins-in-chatgpt, https://help.openai.com/en/articles/20001519, https://academy.openai.com/public/clubs/work-users-ynjqu/resources/skills and https://help.openai.com/articles/10929079
 
 ### Codex (not yet tested)
