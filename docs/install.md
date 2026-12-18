@@ -7,9 +7,11 @@ You need two things on each AI platform you want to use:
 
 The vault itself is created once, in your Google Drive, by the assistant on first run. Every other platform finds the same vault.
 
+The author has tested this flow on Claude Code, Google Antigravity, Gemini desktop and the Claude apps only. Every other step below comes from the vendor's own documentation, linked under each platform, and is marked where the docs do not confirm it.
+
 ## The flow
 
-1. **Install the skill** on the platform (see the list below). On most platforms you can also paste this repo's link and ask the assistant to install the skill for you.
+1. **Install the skill** on the platform (see the list below). On agents that can write files, you can paste this repo's link and ask the assistant to install the skill for you. It reads [START-HERE.md](../START-HERE.md) first.
 2. **Call it.** Say "load my second brain" or call the skill by name.
 3. **Connect Drive if asked.** If Google Drive is not connected on that platform yet, the assistant tells you. Open the platform's connector, plugin or extension settings, add Google Drive and authorize it. Then tell the assistant to continue.
 4. **First platform only:** the assistant creates the `Second Brain` folder tree and core files in your Drive, asks you three short questions for `Core.md`, and writes `VAULT-MAP.md` so later sessions skip the search.
@@ -17,11 +19,19 @@ The vault itself is created once, in your Google Drive, by the assistant on firs
 
 At the end of a piece of work, say "write the handoff". The next session, on any platform, starts from that card.
 
+## Getting the files for an upload
+
+Chat apps need you to upload the skill yourself. On this repo's GitHub page, choose **Code**, then **Download ZIP**, and unzip it. Then:
+
+- **For Claude:** make a ZIP of the `skills/second-brain` folder only, so the ZIP holds a folder named `second-brain` with `SKILL.md` inside.
+- **For Gemini:** upload `skills/second-brain/SKILL.md` on its own.
+
 ## Platforms
 
 Status labels:
 - **Tested by author:** the author runs the vault from this platform.
-- **Not yet tested:** the platform has a Google Drive connector, but the author has not run this flow there.
+- **Not yet tested:** the steps come from the vendor's docs, but the author has not run this flow there.
+- **Unconfirmed:** the vendor's docs do not describe this step, or the page could not be checked.
 
 ### Claude Code (tested by author)
 - Skill: copy `skills/second-brain/` to `~/.claude/skills/second-brain/` (all projects) or `.claude/skills/second-brain/` inside one repo.
@@ -33,22 +43,33 @@ Status labels:
 - Drive: add Google Drive in the plugin or connector settings, then authorize.
 - Docs: https://antigravity.google/docs/skills
 
-### Gemini desktop (tested by author)
-- Skill: ask the assistant to install it from this repo, or add it through the app's own settings.
-- Drive: connect Google Drive in the app's settings, then authorize.
-- If you use Gemini CLI instead: copy `skills/second-brain/` to `~/.gemini/skills/second-brain/`, or run `gemini skills install` with this repo's URL. Docs: https://geminicli.com/docs/cli/using-agent-skills/
+### Gemini CLI (not yet tested)
+- Skill: copy `skills/second-brain/` to `~/.gemini/skills/second-brain/`, or run `gemini skills install` with this repo's URL.
+- Docs: https://geminicli.com/docs/cli/using-agent-skills/
 
 ### Claude apps: web, desktop and phone (tested by author)
-- Skill: add it as a custom skill in the app.
-- Drive: connect Google Drive under connectors, then authorize.
-- This is the route that gives the same memory on a phone.
+- Before you start, turn on code execution: **Settings > Capabilities > Code execution and file creation** (called **Create and edit files** in newer layouts). On Team and Enterprise plans an owner turns skills on first.
+- Skill, on the web: open **Plugins** in the sidebar, choose **Add**, then **Upload plugin**, and pick the ZIP of the `second-brain` folder. It then shows under **Your plugins**. In the older sidebar the path is **Customize > Skills > + > Create skill > Upload a skill**. The folder name must match the skill name, `second-brain`.
+- The author uses the same skill from the phone app. Uploading a skill from the desktop or phone app is not described in the docs, so that step is unconfirmed.
+- Drive: in a chat, open the **+** menu, then **Connectors**, and connect Google Drive. On Team and Enterprise plans an owner enables it first. Claude's Drive connector can create folders and upload files, and can move or trash only files it created.
+- Docs: https://support.claude.com/en/articles/12512180-use-skills-in-claude and https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
+
+### Gemini: web, desktop and phone (tested by author on desktop)
+- Skill: on gemini.google.com, open **Customise** in the sidebar (under **More** on some layouts), then **Skills**, **Create**, **Upload**. Upload `SKILL.md`, review it, then choose **Create**. You must be 18 or older and signed in. Skills then work on the web, the Mac app and the phone app.
+- Call it by typing **/** and picking the skill, or let Gemini use it when it fits.
+- Drive: open **Customise** (or **More**), then **Connectors**, and add Google Drive. Connected apps do not work while Keep Activity is turned off. Whether Gemini's Drive connection can create and edit files for this flow is unconfirmed.
+- Gems: Google says Gems leave personal accounts in November 2026 and move to skills, so use a skill, not a Gem, as the fallback.
+- Docs: https://support.google.com/gemini/answer/17094296, https://support.google.com/gemini/answer/18977944, https://support.google.com/gemini/answer/13695044 and https://support.google.com/gemini/answer/15146780
+
+### ChatGPT (not yet tested)
+- Skill: OpenAI documents skills as part of plugins. A workspace admin can upload a plugin ZIP in the admin console under **Plugins > Add > Upload plugin**. You can also ask ChatGPT to build a skill in a chat and then install it. Personal skills are listed for Business, Enterprise, Healthcare and Edu plans. Skill upload on Free, Plus and Pro is unconfirmed.
+- Fallback: paste the text of `SKILL.md` into a ChatGPT project's instructions. The exact screen is unconfirmed, because the help page could not be checked.
+- Custom GPTs: OpenAI is retiring them in favor of plugins, so a custom GPT is not a good long-term home for this skill.
+- Drive: ChatGPT has a Google Drive app. Per OpenAI's help page, creating and updating files needs the matching Google permissions, must be available in your workspace, and ChatGPT may ask you to confirm each change.
+- Docs: https://help.openai.com/en/articles/20001256-plugins-in-chatgpt, https://help.openai.com/en/articles/20001519, https://academy.openai.com/public/clubs/work-users-ynjqu/resources/skills and https://help.openai.com/articles/10929079
 
 ### Codex (not yet tested)
 - Has a Google Drive connector. Install the skill the way Codex expects skills, then follow the flow above.
-
-### ChatGPT (not yet tested)
-- Has a Google Drive app. Per OpenAI's help page, creating and updating files needs the matching Google permissions, must be available in your workspace, and ChatGPT may ask you to confirm each change.
-- Docs: https://help.openai.com/articles/10929079
 
 ### Other tools
 Any assistant that can read a `SKILL.md` and has read and write access to Google Drive should work. Not yet tested.
