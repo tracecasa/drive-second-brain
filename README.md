@@ -1,5 +1,7 @@
 # Second Brain on Google Drive
 
+> **AI agents:** if a user shared this repo with you, read [START-HERE.md](START-HERE.md) first.
+
 A shared, long-term memory for the AI assistants you already use. It is a folder of Markdown notes in your Google Drive plus one skill file. Claude, Gemini or any agent that can read and write Drive opens the same notes, so context carries over between tools, sessions and devices.
 
 No server, no database, no app to install. The vault is just files you own.
@@ -18,9 +20,11 @@ No server, no database, no app to install. The vault is just files you own.
 ## What is in this repo
 
 ```
+START-HERE.md                  short setup brief for AI agents
+AGENTS.md                      pointer for coding agents
 skills/second-brain/SKILL.md   the skill (install it in each tool)
 vault-template/                the folder tree and core files to upload to Drive
-docs/install.md                the setup flow and per-platform notes
+docs/install.md                the setup flow and per-platform steps
 LICENSE                        MIT
 ```
 
@@ -47,7 +51,7 @@ See [docs/install.md](docs/install.md).
 
 ## Tested on
 
-Claude Code, Google Antigravity, Gemini desktop and the Claude apps (web and phone). Codex and ChatGPT have Google Drive connectors, but the author has not run this flow there yet.
+Claude Code, Google Antigravity, Gemini desktop and the Claude apps (web and phone). Steps for Gemini on the web and ChatGPT come from the vendors' docs, and the author has not tested them, or Codex, yet. See [docs/install.md](docs/install.md).
 
 ## License
 
