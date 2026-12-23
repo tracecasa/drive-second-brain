@@ -41,17 +41,21 @@ LICENSE                        MIT
 ## Limits
 
 - Each platform needs its own Google Drive connection with write access. Some connectors only read, or ask you to confirm each change.
+- A Drive connection usually covers your whole Drive, not only the vault folder. Check the connector's permissions, sharing above all.
 - Two assistants writing the same file at the same moment can overwrite each other. Use one at a time for writes.
 - The vault is only as good as the handoffs. If a session ends without one, the next session starts with less.
 - Your notes go to whichever AI provider reads them. Keep that in mind for what you store.
 
 ## Quick start
 
-See [docs/install.md](docs/install.md).
+- **Command line and desktop agents** (Claude Code, Codex, Antigravity): paste this repo's link and say "Set up this second brain for me." The agent installs the skill itself.
+- **Web chat apps:** paste the link, then attach or upload `skills/second-brain/SKILL.md` when the app asks for it. Gemini on the web needs **Task** mode.
+
+Either way you connect Google Drive yourself when asked. Steps per platform are in [docs/install.md](docs/install.md).
 
 ## Tested on
 
-Claude Code, Google Antigravity, Gemini desktop, the Claude apps (web and phone) and ChatGPT on the web (Plus plan; the Free plan has no Drive connector). It should work on any AI platform that takes a custom skill and has a Google Drive connector with read and write access. Gemini on the web and Codex are not yet tested. See [docs/install.md](docs/install.md).
+Claude Code, Codex, Google Antigravity, Gemini desktop, Gemini on the web (Pro plan, Task mode), the Claude apps (web and phone) and ChatGPT on the web (Plus plan; the Free plan has no Drive connector). It should work on any AI platform that takes a custom skill and has a Google Drive connector with read and write access, but only the ones named here have been tried. See [docs/install.md](docs/install.md).
 
 ## License
 
