@@ -130,6 +130,7 @@ Drive tools differ. Some create Google Docs, some create raw text files. Both wo
 
 - If a file is a Google Doc whose title ends in `.md`, update it with a Docs edit tool.
 - If it is a raw `.md` file, update it with a Drive content update tool.
+- In a Google Doc, keep each frontmatter field on its own line as plain text. Do not let it collapse into one heading.
 - Never "fix" a file by creating a copy in the other format. Update the existing file in place.
 
 ## 10. Safety and style
