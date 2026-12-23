@@ -6,6 +6,8 @@ A shared, long-term memory for the AI assistants you already use. It is a folder
 
 No server, no database, no app to install. The vault is just files you own.
 
+Read the full story: [A Google Drive second brain: one memory for every AI assistant](https://trace.casa/google-drive-second-brain/)
+
 ## How it works
 
 1. **The vault** is a numbered folder tree in Google Drive (`000-Inbox` to `900-Archive`).
